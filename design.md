@@ -1,6 +1,6 @@
 # E1nstein 云图 · 数字大脑设计规范
 
-> 版本: v2.0 · 最后更新: 2026-07-22
+> 版本: v2.1 · 最后更新: 2026-07-24
 
 ---
 
@@ -86,13 +86,14 @@
 
 | 资产 | 文件 | 用途 |
 |------|------|------|
-| 横版 Logo | `assets/logo-horizontal.png` | 浅色模式头部 |
-| 横版 Logo 反白 | `assets/logo-horizontal-inverted.png` | 深色模式头部 |
-| Emblem | `assets/logo-emblem-512.png` | 头像、Apple touch icon |
+| 横版 Logo | `assets/logo-horizontal.png` | 大尺寸品牌物料备用 |
+| 横版 Logo 反白 | `assets/logo-horizontal-inverted.png` | 深色大尺寸品牌物料备用 |
+| Emblem | `assets/logo-emblem-512.png` | 浅色模式头部徽标、侧栏徽章、Apple touch icon |
+| Emblem Light | `assets/logo-emblem-light.png` | 浅色品牌物料备用 |
 | Emblem 反白 | `assets/logo-emblem-inverted.png` | 深色模式头像 |
 | Favicon | `assets/favicon.ico` | 浏览器标签页 |
 
-头部使用横版 logo，并搭配 `云图 · 数字大脑` 小标签。侧边栏头像使用 emblem，替代旧的字母头像。
+头部使用 **emblem + CSS 文字**，避免横版 PNG 在小尺寸导航栏中被压缩或裁切。侧边栏使用圆角方形品牌徽章，不使用圆形头像裁切复杂云纹。
 
 ---
 
@@ -134,16 +135,29 @@
 ## 8. 布局规范
 
 桌面端保持两栏：
+- Header 72px：全站固定顶栏，滚动后增强背景和阴影，保证导航始终可用。
 - Sidebar 320px：个人身份、当前坐标、云间灵感、云层状态、专注舱、系统在线、云图快照。桌面端使用固定定位，主页面滚动时保持在视口内；内容过高时左栏内部独立滚动。
 - Main 1fr：统计、叙事、搜索、分类、云图导航、工具舱、实验节点、能力矩阵、工作流地图、知识补给、探索轨迹、CTA。主内容明确占据第二列，避免固定左栏后产生重叠。
 
 响应式：
-- `>960px`：两栏布局。
-- `≤960px`：单栏，Sidebar 移到上方。
-- `≤640px`：导航 1 列、工具 2 列、顶部导航隐藏，logo 保持可读。
+- `>1120px`：固定顶栏 + 固定左栏 + 右侧主内容两栏布局。
+- `≤1120px`：单栏，Sidebar 移到上方，顶部导航隐藏，保留品牌和主题切换，并在主内容顶部提供横向快捷栏目导航。
+- `≤640px`：Header 64px，徽标和品牌名紧凑显示，导航 1 列、工具 2 列，主题按钮固定在右上角。
 
 ---
 
-## 9. 维护说明
+## 9. 安全与可用性规范
+
+- 外链统一使用 `target="_blank"` + `rel="noopener noreferrer"`。
+- 工具弹窗使用 `role="dialog"`、Escape 关闭、Tab 焦点循环和关闭后的焦点返回。
+- 主题切换、搜索清空、回到顶部、社交入口等图标按钮必须提供 `aria-label`。
+- 站点不得在页面加载时自动读取或推断访客位置；天气等外部请求必须由用户主动触发。
+- Markdown 预览链接只允许 `http`、`https`、`mailto` 协议，禁止脚本协议。
+- 会把用户输入发送给第三方服务的工具必须在界面中明确提示，敏感内容优先改成本地处理。
+- 动效需兼容 `prefers-reduced-motion`，减少眩晕和性能负担。
+
+---
+
+## 10. 维护说明
 
 每次修改 `index.html` 的视觉、模块命名或品牌资产时，同步更新本文档。当前站点仍是单页静态实现，不依赖构建工具，适合 GitHub + Vercel 自动部署。
