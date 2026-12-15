@@ -935,8 +935,9 @@ footer a{color:var(--accent)}
     <span class="hero-tag t-orange">📣 新媒体运营学习中</span>
     <span class="hero-tag t-blue">⚡ Vibe Coding 玩家</span>
     <span class="hero-tag t-green">✍️ 咨询方案撰写</span>
+    <span class="hero-tag t-pink">🎬 AI 生图与视频创作中</span>
   </div>
-  <p class="hero-desc">一个正在从零学习编程与新媒体运营的普通人。这个网站是我的「数字大脑」——收藏了我每天在用的 AI 工具和小玩意，也记录着我折腾折腾再折腾的日常。慢慢来，比较快 🐢</p>
+  <p class="hero-desc">一个正在从零学习编程与新媒体运营的普通人。这个网站是我的「数字大脑」——收藏了我每天在用的 AI 工具和小玩意，也记录着我折腾 AI 生图、视频和代码的日常。慢慢来，比较快 🐢</p>
   <div class="hero-actions">
     <a href="#linksSection" class="hero-btn primary">🔗 去逛 80+ 精选导航</a>
     <a href="#toolsSection" class="hero-btn ghost">🛠️ 试试在线小工具</a>
@@ -1166,6 +1167,9 @@ const LINKS = [
   { cat: 'ai', name: 'Runway', desc: '专业级 AI 视频生成与影视级创意编辑工具', url: 'https://runwayml.com', icon: '🎬' },
   { cat: 'ai', name: 'ElevenLabs', desc: '业界领先的 AI 语音合成与声音克隆平台', url: 'https://elevenlabs.io', icon: '🔊' },
   { cat: 'ai', name: 'Kling', desc: '快手推出的 AI 视频生成与创意表达工具', url: 'https://klingai.com', icon: '🎥' },
+  { cat: 'ai', name: 'Muse', desc: 'Meta 的个人 AI 智能体，能记住你、替你把事办成', url: 'https://muse.ai', icon: '✨' },
+  { cat: 'ai', name: '豆包', desc: '字节跳动出品的国产 AI 助手，写作与对话都顺手', url: 'https://www.doubao.com', icon: '🫘' },
+  { cat: 'news', name: 'linux.do', desc: '中文开发者与 AI 玩家社区，薅羊毛与新工具集散地', url: 'https://linux.do', icon: '🐧' },
 
   // ======== 编程开发 (16) ========
   { cat: 'dev', name: 'GitHub', desc: '全球最大的开源软件开发协作托管平台', url: 'https://github.com', icon: '🐙' },
@@ -1285,6 +1289,13 @@ const PROJECTS = [
     link: 'https://nav-site-ten.vercel.app'
   },
   {
+    name: 'AI 生图与视频创作',
+    desc: '用自己的 GPT Image 接口做参考图保脸生图，正在学做社交媒体创意短视频，目标是稳定做出想要的效果。',
+    tags: ['AI 生图', 'AI 视频', '创作练习'],
+    icon: '🎬',
+    link: 'https://github.com/girlsleague'
+  },
+  {
     name: '更多项目开发中',
     desc: '正在构思和建设更多有趣的项目，包括 AI 工具集成、自动化工作流等，敬请期待。',
     tags: ['计划中', 'AI', '自动化'],
@@ -1321,10 +1332,10 @@ const READING = [
 
 // ===== Exploration Data (故事线: 好奇心驱动的探索) =====
 const EXPLORATIONS = [
-  { tag: 'AI', title: 'DeepSeek R1 推理机制', desc: '研究国产开源推理模型的思维链(CoT)机制与其在编程场景下的实际表现。', icon: '🧠', time: '探索中' },
+  { tag: 'AI', title: 'AI 视频稳定出片', desc: '学做社交媒体创意短视频：分镜、保脸、克制真实的情绪表达，目标是稳定做出想要的效果。', icon: '🎬', time: '探索中' },
   { tag: '前端', title: 'React Server Components 深度实践', desc: '在 Next.js App Router 下探索 RSC 与客户端组件的边界与最佳组合模式。', icon: '⚛️', time: '深入中' },
   { tag: '效率', title: '个人知识管理系统构建', desc: '用 Obsidian + Git + AI 打造第二大脑，探索 Zettelkasten 方法的数字化实践。', icon: '🧩', time: '迭代中' },
-  { tag: 'AI', title: 'Claude Code Agent 工作流', desc: '研究 AI Agent 在真实项目中的多步骤编排、工具调用与自主决策模式。', icon: '🤖', time: '实践总结' },
+  { tag: 'AI', title: '参考图保脸生图', desc: '图生图大改姿势服装时脸容易漂移，正在摸索小样验收、正脸关键帧等保脸方法。', icon: '🖼️', time: '实践中' },
   { tag: '设计', title: '玻璃拟态设计系统完善', desc: '打磨个人门户的 Design Token 体系，从组件库到 design.md 的标准化输出。', icon: '🎨', time: '持续优化' },
   { tag: '工具', title: 'Vercel + Cloudflare 架构', desc: '探索边缘计算与传统 Serverless 的混合部署架构，优化全球访问速度。', icon: '☁️', time: '研究中' },
 ];
